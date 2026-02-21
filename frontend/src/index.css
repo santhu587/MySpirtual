@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply font-body text-sacred-deep bg-sacred-cream antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium
+           bg-sacred-maroon text-white shadow-soft
+           hover:bg-sacred-maroon/90 hover:shadow-card
+           transition-all duration-300 ease-out;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium
+           border-2 border-sacred-maroon text-sacred-maroon
+           hover:bg-sacred-maroon hover:text-white
+           transition-all duration-300 ease-out;
+  }
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:shadow-card hover:-translate-y-1;
+  }
+}
