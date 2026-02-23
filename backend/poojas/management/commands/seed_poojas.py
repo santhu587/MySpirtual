@@ -85,6 +85,38 @@ POOJA_DATA = [
         "category": "GENERAL",
         "requires_samagri": True,
     },
+    {
+        "name": "Ashlesha Bali Pooja",
+        "description": "Ashlesha Bali Pooja is performed to appease the Naga Devatas (serpent deities). The ritual involves a special rangoli with the serpent motif, offerings of flowers, coconuts, and grains. It is done to remove Naga dosha and seek blessings for prosperity and protection.",
+        "duration_minutes": 90,
+        "base_price": 2000,
+        "category": "GENERAL",
+        "requires_samagri": True,
+    },
+    {
+        "name": "Krishna Archana",
+        "description": "Krishna Archana is a form of worship dedicated to Lord Krishna. It involves offering flowers, tulsi, and chanting the Lord's names. Performed for devotion, peace, and spiritual upliftment. Ideal for Krishna Janmashtami or daily devotion.",
+        "duration_minutes": 60,
+        "base_price": 1500,
+        "category": "GENERAL",
+        "requires_samagri": True,
+    },
+    {
+        "name": "Office Pooja",
+        "description": "Office Pooja is performed to invoke blessings for a new office, business, or workplace. It purifies the space, removes obstacles, and ensures success and harmony. Often includes Ganesh puja, Navagraha shanti, and Vastu elements.",
+        "duration_minutes": 120,
+        "base_price": 4000,
+        "category": "GENERAL",
+        "requires_samagri": True,
+    },
+    {
+        "name": "Satyanarayana Sametha Ashtalakshmi Pooja",
+        "description": "Satyanarayana Sametha Ashtalakshmi Pooja is an elaborate worship of Lord Satyanarayana (Vishnu) along with the eight forms of Goddess Lakshmi (Ashtalakshmi). It brings wealth, prosperity, and fulfillment of wishes. Performed for major milestones and thanksgiving.",
+        "duration_minutes": 120,
+        "base_price": 3500,
+        "category": "GENERAL",
+        "requires_samagri": True,
+    },
 ]
 
 
@@ -105,10 +137,19 @@ class Command(BaseCommand):
                 },
             )
             self.stdout.write(self.style.SUCCESS(f"{'Created' if created else 'Updated'}: {pooja.name}"))
-        # Assign custom pooja images from media/poojas if present
+        # Remove any old Unsplash/external image URLs from poojas
+        cleared = Pooja.objects.filter(image__icontains='unsplash').update(image=None)
+        if cleared:
+            self.stdout.write(self.style.WARNING(f"Cleared {cleared} pooja(s) with unsplash/external image."))
+        # Assign custom pooja images from media/poojas if present (by image title)
         custom_images = [
-            ('Satyanarayan Pooja', 'satyanarayan-pooja.png'),
             ('Griha Pravesh Pooja', 'griha-pravesh-pooja.png'),
+            ('Satyanarayan Pooja', 'satyanarayan-pooja.png'),
+            ('Navgraha Shanti Pooja', 'navgraha-mandala.png'),
+            ('Ashlesha Bali Pooja', 'ashlesha-bali-pooja.png'),
+            ('Krishna Archana', 'krishna-archana.png'),
+            ('Office Pooja', 'office-pooja.png'),
+            ('Satyanarayana Sametha Ashtalakshmi Pooja', 'satyanarayana-ashtalakshmi.png'),
         ]
         for pooja_name, filename in custom_images:
             image_path = settings.BASE_DIR / 'media' / 'poojas' / filename

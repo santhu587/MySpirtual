@@ -1,11 +1,14 @@
 import axios from 'axios'
 
-const API_BASE = '/api'
+const API_BASE_URL = import.meta.env.VITE_API_URL || ''
+const API_BASE = API_BASE_URL ? `${API_BASE_URL}/api` : '/api'
 
 const api = axios.create({
   baseURL: API_BASE,
   headers: { 'Content-Type': 'application/json' },
 })
+
+export { API_BASE_URL }
 
 // Add JWT to requests when available (for when you integrate auth)
 api.interceptors.request.use((config) => {
